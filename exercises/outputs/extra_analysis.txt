@@ -1,0 +1,44 @@
+== Bài 1
+per call: Sonnet $0.0100, Haiku $0.0005 -> Haiku rẻ hơn 20.0x
+per resolved: A $0.1652, B $0.6486 -> B đắt hơn 3.93x
+B tổng $45.40: model $0.20 (0.4%), tool $0.20 (0.4%), human $45.00 (99.1%)
+escalation hoà vốn h = $0.0851 -> A $0.04218, B $0.04218
+
+== Bài 3
+human_cost=0.0: baseline $0.00819, chọn th=0.6 $0.00199 (tiết kiệm 75.6%), pareto=[0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+   th=0.0 res=81.8% $0.00049 
+   th=0.1 res=81.8% $0.00049 
+   th=0.2 res=81.8% $0.00049 
+   th=0.3 res=81.8% $0.00049 
+   th=0.4 res=84.7% $0.00101 
+   th=0.5 res=87.4% $0.00145 
+   th=0.6 res=90.5% $0.00199 
+   th=0.7 res=93.8% $0.00249 
+   th=0.8 res=97.1% $0.00388 
+   th=0.9 res=98.0% $0.00620 
+   th=1.0 res=98.3% $0.00860 ĐẮT HƠN baseline
+   (với human 1.5, phương án rẻ nhất không cần gate: th=None)
+human_cost=1.5: baseline $0.03413, chọn th=1.0 $0.03454 (tiết kiệm -1.2%), pareto=[1.0]
+   th=0.0 res=81.8% $0.33423 ĐẮT HƠN baseline
+   th=0.1 res=81.8% $0.33423 ĐẮT HƠN baseline
+   th=0.2 res=81.8% $0.33423 ĐẮT HƠN baseline
+   th=0.3 res=81.8% $0.33423 ĐẮT HƠN baseline
+   th=0.4 res=84.7% $0.27197 ĐẮT HƠN baseline
+   th=0.5 res=87.4% $0.21769 ĐẮT HƠN baseline
+   th=0.6 res=90.5% $0.15945 ĐẮT HƠN baseline
+   th=0.7 res=93.8% $0.10164 ĐẮT HƠN baseline
+   th=0.8 res=97.1% $0.04868 ĐẮT HƠN baseline
+   th=0.9 res=98.0% $0.03681 ĐẮT HƠN baseline
+   th=1.0 res=98.3% $0.03454 ĐẮT HƠN baseline
+
+== Bài 4
+output $0.00500 / $0.01004 = 49.8%; prefix $0.00464; suffix $0.00040
+order-first: hit 2/10 = 20% < hoà vốn 20.8%
+  hit 20%: $0.02156 vs không cache $0.02140
+  hit 0%: $0.02540 vs không cache $0.02140
+Haiku hoà vốn 5m: 21.7%, 1h: 52.6%
+
+== Bài 6
+must-keep traces: 567/5000 (11.3%) -> 5670 log; ERROR/WARN=369, slow=176, cost>1=45
+normal traces 4433 -> 44330 log, giữ 2868
+giới hạn trên nếu không có must-keep: 1/(0.6*0.1+0.4*0.01) = 15.6x
